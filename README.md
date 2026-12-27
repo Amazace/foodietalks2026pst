@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 食話食說 Foodie Talks 木柵篇 V6
 
-## Getting Started
+閱讀雜誌與翻閱雜誌一律從封面開啟。只有「繼續上次閱讀」會載入上次閱讀的位置。
+這份 Next.js 專案可獨立產生靜態網站。完整完稿、店家照片、字體及手繪地圖均收錄在 public。請確認出版及攝影授權後再對外公開。不要將專案壓縮檔當作網頁上傳。
 
-First, run the development server:
+## 本機預覽
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun run dev
-```
+使用 Node.js 20 與 npm，解壓後在 package.json 所在目錄執行以下指令。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    npm ci --ignore-scripts
+    npm run dev
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 建置
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+執行 npm run build。靜態成品位於 out。可在 out 目錄執行 python -m http.server 8000 預覽。原站網址取決於 Vercel 專案設定，請保留既有正式專案。建議先用預覽分支檢查網站，再合併至正式分支。
 
-## Learn More
+## 內容維護
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- app/data/guideShops.ts 管理店名、分類、照片與說明。app/data/guideStories.ts 與 guideShops.ts 保留原採訪文字。
+- app/data/shops.ts 管理地址、營業時間與地圖位置。沿用原站採訪資訊，沒有即時查詢。已終止營業的店家保留訪談並排除抽選。
+- app/data/editorial.ts 管理特輯導讀、封面與紙本頁碼。app/components/magazineContents.ts 管理目次熱區。
+- public/muzha.pdf 是 FINAL 4 雙頁壓縮完稿。封底與封面在第一個跨頁。更換版本時需同步重建 public/thumb、校對目次和跨頁偏移。
+- 保留 #home、#food-guide、#food-map、#shop-list、#publication。#shop-15、#feature-3 與 #read-96 分別定位店家、特輯與電子頁序。
+- 收藏、書籤與閱讀進度只存在個別瀏覽器和網域，私人預覽與正式站的紀錄不共用。

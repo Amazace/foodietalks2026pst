@@ -1,7 +1,7 @@
 // 食話食說 Foodie Talks｜Google Docs 原文故事
 // 來源：Google Drive「網站－店家故事」；保留段落、標點及原文順序。
 // 第 01 號忠順美已在現有 guideShops.ts 中，未重複覆蓋。
-// 第 10 號豆花日嚐不在指定資料夾中，故不猜測、不填入。
+// 第 10 號豆花日嚐已收錄。
 // 注意：09、13 等文件標題與既有名稱可能不同；此檔僅按原始編號收錄文字。
 
 export const guideStories: Record<number, string[]> = {

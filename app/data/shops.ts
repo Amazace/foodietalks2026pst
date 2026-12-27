@@ -6,8 +6,6 @@ export type Shop = {
   address: string;
   phone: string;
   hours: string;
-  photo: string;
-  ownerPhoto: string;
   description: string;
   x: number;
   y: number;
@@ -20,15 +18,15 @@ const shopLocations: Pick<Shop, "id" | "name" | "x" | "y">[] = [
   { id: 2, name: "33活力早餐", x: 27.52, y: 84.27 },
   { id: 3, name: "豬芙蕾", x: 73.96, y: 38.10 },
   { id: 4, name: "巧味豬腳", x: 8.72, y: 86.09 },
-  { id: 5, name: "Baksa窯烤披薩", x: 56.17, y: 52.22 },
+  { id: 5, name: "Baksa手工窯烤披薩", x: 56.17, y: 52.22 },
   { id: 6, name: "基本麵食館", x: 20.94, y: 36.19 },
   { id: 7, name: "客家仙草", x: 80.67, y: 45.46 },
   { id: 8, name: "政大茶亭", x: 76.51, y: 47.78 },
-  { id: 9, name: "壹豆先生", x: 41.54, y: 46.67 },
+  { id: 9, name: "豆荳先生", x: 41.54, y: 46.67 },
   { id: 10, name: "豆花日嚐", x: 73.76, y: 17.24 },
   { id: 11, name: "純地瓜球", x: 41.95, y: 76.21 },
   { id: 12, name: "首思義", x: 79.19, y: 48.79 },
-  { id: 13, name: "徒巷", x: 44.83, y: 39.42 },
+  { id: 13, name: "徙巷小餐酒", x: 44.83, y: 39.42 },
   { id: 14, name: "老味道", x: 73.62, y: 43.55 },
   { id: 15, name: "滿豐牛肉麵", x: 49.60, y: 43.65 },
   { id: 16, name: "敘緣小館", x: 76.44, y: 32.76 },
@@ -207,8 +205,6 @@ export const shops: Shop[] = shopLocations.map((shop) => ({
   address: "待補：完整地址",
   phone: "待補：聯絡電話",
   hours: "待補：營業時間",
-  photo: `/images/shops/shop-${String(shop.id).padStart(2, "0")}.webp`,
-  ownerPhoto: `/images/owners/owner-${String(shop.id).padStart(2, "0")}.webp`,
   description: "請填入店家特色與招牌料理。",
   ...shopDetails[shop.id],
 }));
